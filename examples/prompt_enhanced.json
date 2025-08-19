@@ -1,0 +1,26 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 8,
+  "nodes": [
+    {"id": 1, "type": "LoadImage", "pos": [100, 100], "widgets_values": ["input.jpg", false]},
+    {"id": 2, "type": "QwenImageEditModelLoader", "pos": [100, 300], "widgets_values": ["Qwen/Qwen-Image-Edit", "cuda", "bfloat16", true, false]},
+    {"id": 3, "type": "QwenImageEditParams", "pos": [400, 300], "widgets_values": [4.0, " ", 50, 0]},
+    {"id": 4, "type": "QwenImageEditPromptEnhancer", "pos": [400, 100], "widgets_values": ["Make the scene more vibrant", "appearance_add", "a small signboard", "hello", "world", "Studio Ghibli", 90]},
+    {"id": 5, "type": "QwenImageEditNode", "pos": [700, 200], "inputs": [
+      {"name": "image", "link": 1},
+      {"name": "prompt", "link": 8},
+      {"name": "pipeline", "link": 3},
+      {"name": "params", "link": 4}
+    ]},
+    {"id": 6, "type": "PreviewImage", "pos": [1000, 200]},
+    {"id": 7, "type": "SaveImage", "pos": [1200, 200], "widgets_values": ["enhanced"]}
+  ],
+  "links": [
+    [1, 1, 0, 5, 0, "IMAGE"],
+    [3, 2, 0, 5, 2, "QWEN_IMAGE_EDIT_PIPELINE"],
+    [4, 3, 0, 5, 3, "QWEN_IMAGE_EDIT_PARAMS"],
+    [5, 5, 0, 6, 0, "IMAGE"],
+    [7, 5, 0, 7, 0, "IMAGE"],
+    [8, 4, 0, 5, 1, "STRING"]
+  ]
+}

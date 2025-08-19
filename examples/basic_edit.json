@@ -1,0 +1,47 @@
+{
+  "last_node_id": 5,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [100, 100],
+      "widgets_values": ["input.jpg", false]
+    },
+    {
+      "id": 2,
+      "type": "QwenImageEditModelLoader",
+      "pos": [100, 300],
+      "widgets_values": ["Qwen/Qwen-Image-Edit", "cuda", "bfloat16", true, false]
+    },
+    {
+      "id": 3,
+      "type": "QwenImageEditParams",
+      "pos": [400, 300],
+      "widgets_values": [4.0, " ", 50, 0]
+    },
+    {
+      "id": 4,
+      "type": "QwenImageEditNode",
+      "pos": [700, 200],
+      "widgets_values": ["Change the rabbit's color to purple, with a flash light background."],
+      "inputs": [
+        {"name": "image", "link": 1},
+        {"name": "pipeline", "link": 3},
+        {"name": "params", "link": 4}
+      ]
+    },
+    {
+      "id": 5,
+      "type": "SaveImage",
+      "pos": [1000, 200],
+      "widgets_values": ["output"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "IMAGE"],
+    [3, 2, 0, 4, 1, "QWEN_IMAGE_EDIT_PIPELINE"],
+    [4, 3, 0, 4, 2, "QWEN_IMAGE_EDIT_PARAMS"],
+    [5, 4, 0, 5, 0, "IMAGE"]
+  ]
+}

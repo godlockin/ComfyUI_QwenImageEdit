@@ -1,0 +1,23 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 7,
+  "nodes": [
+    {"id": 1, "type": "LoadImageBatch", "pos": [100, 100], "widgets_values": ["inputs", false]},
+    {"id": 2, "type": "QwenImageEditModelLoader", "pos": [100, 300], "widgets_values": ["Qwen/Qwen-Image-Edit", "cuda", "bfloat16", true, false]},
+    {"id": 3, "type": "QwenImageEditParams", "pos": [400, 300], "widgets_values": [4.0, " ", 50, 0]},
+    {"id": 4, "type": "QwenImageEditBatch", "pos": [700, 200], "widgets_values": ["Change the car color from red to blue\nAdd sunglasses to the person\nRemove the background crowd"], "inputs": [
+      {"name": "images", "link": 1},
+      {"name": "pipeline", "link": 3},
+      {"name": "params", "link": 4}
+    ]},
+    {"id": 5, "type": "PreviewImage", "pos": [1000, 200]},
+    {"id": 6, "type": "SaveImage", "pos": [1200, 200], "widgets_values": ["batch_outputs"]}
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "IMAGE"],
+    [3, 2, 0, 4, 1, "QWEN_IMAGE_EDIT_PIPELINE"],
+    [4, 3, 0, 4, 2, "QWEN_IMAGE_EDIT_PARAMS"],
+    [5, 4, 0, 5, 0, "IMAGE"],
+    [7, 4, 0, 6, 0, "IMAGE"]
+  ]
+}

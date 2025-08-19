@@ -1,0 +1,22 @@
+# Optional dependencies for enhanced performance and features
+
+# CUDA acceleration (if using NVIDIA GPU)
+xformers>=0.0.22
+
+# Memory optimization
+triton>=2.1.0
+
+# Better model loading and caching
+huggingface_hub>=0.20.0
+
+# Image processing enhancements  
+opencv-python>=4.8.0
+
+# Progress bars and logging
+tqdm>=4.66.0
+
+# Better error handling and debugging
+rich>=13.0.0
+
+# Performance monitoring (development)
+psutil>=5.9.0
